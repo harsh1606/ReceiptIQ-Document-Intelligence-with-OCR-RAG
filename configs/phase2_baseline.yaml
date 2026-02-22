@@ -1,0 +1,51 @@
+
+dataset:
+  name: sroie
+  raw_root: data/raw/SROIE2019
+  # Use your Phase 1 index files (recommended)
+  index_file: data/processed/meta/sroie_ocr_index.json
+  
+labels:
+  candidates:
+    - train/entities
+    - train/entity
+    - train/key
+    - train/keys
+    - train/gt
+    - train/ground_truth
+    - train/annotations
+    - train/annotation
+    - train
+    - test/entities
+    - test/entity
+    - test/key
+    - test/keys
+    - test/gt
+    - test/ground_truth
+    - test/annotations
+    - test/annotation
+    - test
+
+split:
+  val_ratio: 0.2
+  seed: 42
+
+baseline:
+  min_conf_for_use: 30
+  total_keywords: [
+      "totalamtrounded",
+      "total amt rounded",
+      "amount due",
+      "grand total",
+      "total incl",
+      "total inclusive",
+      "total",
+    ]
+
+  # total_keywords: ["total:", "grand", "grand total", "amount due", "balance due", "net total", "total"]
+  date_keywords: ["date", "invoice", "time"]
+  address_keywords: ["address", "addr"]
+  company_top_k_lines: 4
+
+output:
+  out_dir: data/processed/ie_baseline

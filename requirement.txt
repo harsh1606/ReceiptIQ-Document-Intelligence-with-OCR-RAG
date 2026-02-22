@@ -1,0 +1,7 @@
+pyyaml
+tqdm
+numpy
+pillow
+opencv-python
+pytesseract
+

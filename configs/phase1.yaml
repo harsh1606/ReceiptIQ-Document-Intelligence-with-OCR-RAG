@@ -1,0 +1,33 @@
+dataset:
+  name: sroie
+  raw_root: data/raw/SROIE2019
+
+  # where to look for receipt images inside raw_root
+  # this will recursively find jpg/png anywhere under raw_root
+  image_glob: "**/*.jpg"
+
+output:
+  preprocessed_dir: data/interim/images_preprocessed/sroie
+  ocr_json_dir: data/processed/ocr/sroie
+  meta_dir: data/processed/meta
+  index_file: data/processed/meta/sroie_ocr_index.json
+
+preprocess:
+  enabled: true
+  grayscale: true
+  resize:
+    enabled: true
+    max_width: 1280
+  denoise:
+    enabled: true
+    h: 8               # fastNlMeansDenoising strength (small/light)
+  threshold:
+    enabled: false     # turn on only if OCR is bad
+    method: adaptive   # adaptive | otsu
+
+ocr:
+  lang: "eng"
+  psm: 6               # 6 = assume a block of text
+  oem: 3               # 3 = default LSTM
+  min_conf: 30         # filter low-confidence tokens
+

@@ -1,0 +1,17 @@
+# data + outputs
+data/
+*.index
+*.npy
+*.pkl
+*.pt
+*.bin
+
+# python
+__pycache__/
+*.pyc
+.venv/
+doc_intel_env/
+.ipynb_checkpoints/
+
+# mac
+.DS_Store

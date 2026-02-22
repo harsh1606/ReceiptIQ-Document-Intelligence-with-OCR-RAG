@@ -1,0 +1,25 @@
+dataset:
+  name: sroie
+  ocr_root: data/processed/ocr/sroie   # contains train/img/*.json and test/img/*.json
+
+chunking:
+  max_section_chars: 900   # max characters per section chunk
+  min_conf: 0.0            # keep even low-conf tokens (good for addresses)
+
+retrieval:
+  bm25_top_k: 8
+  faiss_top_k: 8
+  final_top_k: 8
+
+embeddings:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  batch_size: 64
+  normalize: true
+
+output:
+  out_dir: data/processed/rag/sroie
+  chunks_file: data/processed/rag/sroie/chunks.jsonl
+  meta_file: data/processed/rag/sroie/meta.json
+  bm25_file: data/processed/rag/sroie/bm25.pkl
+  faiss_file: data/processed/rag/sroie/faiss.index
+  embeddings_file: data/processed/rag/sroie/embeddings.npy
